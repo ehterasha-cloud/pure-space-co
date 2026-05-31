@@ -1,0 +1,1680 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PureSpace Co. | Premium Cleaning Services</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brandBg: 'var(--brand-bg)',
+            sectionBg: 'var(--section-bg)',
+            primaryText: 'var(--primary-text)',
+            accent: '#2D7DD2',
+            accentGreen: '#4CAF82',
+            muted: 'var(--muted)',
+            darkFooter: '#1A1A2A'
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            heading: ['"Plus Jakarta Sans"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --brand-bg: #F7F9FC;
+      --section-bg: #EEF2F7;
+      --card-bg: #FFFFFF;
+      --primary-text: #1A1A2A;
+      --muted: #6B7280;
+      --border-color: #EEF2F7;
+      --hover-bg: #F0F6FC;
+      --loader-bg: #FFFFFF;
+      --mobile-menu-bg: #FFFFFF;
+      --watermark-text: #E8EDF5;
+    }
+
+    html.dark {
+      --brand-bg: #1A1A2A;
+      --section-bg: #131320;
+      --card-bg: #222235;
+      --primary-text: #F7F9FC;
+      --muted: #9CA3AF;
+      --border-color: #2F2F45;
+      --hover-bg: #27273C;
+      --loader-bg: #1A1A2A;
+      --mobile-menu-bg: #1A1A2A;
+      --watermark-text: #222236;
+    }
+
+    /* Hide sun icon by default in light mode */
+    .sun-icon {
+      display: none;
+    }
+    .moon-icon {
+      display: block;
+    }
+
+    /* Show sun and hide moon icon in dark mode */
+    html.dark .sun-icon {
+      display: block;
+    }
+    html.dark .moon-icon {
+      display: none;
+    }
+
+    /* Dark Mode Global Rules */
+    html.dark body {
+      background-color: var(--brand-bg);
+      color: var(--primary-text);
+    }
+    html.dark .bg-white {
+      background-color: var(--card-bg) !important;
+    }
+    html.dark .bg-\[\#F7F9FC\] {
+      background-color: var(--brand-bg) !important;
+    }
+    html.dark .bg-brandBg {
+      background-color: var(--brand-bg) !important;
+    }
+    html.dark .bg-sectionBg {
+      background-color: var(--section-bg) !important;
+    }
+    html.dark .text-primaryText {
+      color: var(--primary-text) !important;
+    }
+    html.dark .text-muted {
+      color: var(--muted) !important;
+    }
+    html.dark .border-\[\#EEF2F7\] {
+      border-color: var(--border-color) !important;
+    }
+    html.dark .border {
+      border-color: var(--border-color) !important;
+    }
+    html.dark #mobile-menu {
+      background-color: var(--mobile-menu-bg) !important;
+      border-color: var(--border-color) !important;
+    }
+    html.dark #navbar.bg-white {
+      background-color: var(--card-bg) !important;
+      border-color: var(--border-color) !important;
+    }
+    html.dark .text-\[\#E8EDF5\] {
+      color: var(--watermark-text) !important;
+    }
+    html.dark .step-icon-wrapper {
+      background-color: var(--card-bg) !important;
+      border-color: var(--border-color) !important;
+    }
+    html.dark .service-card:hover {
+      background-color: var(--hover-bg) !important;
+      box-shadow: 0 20px 40px -15px rgba(45, 125, 210, 0.3) !important;
+    }
+    html.dark input, 
+    html.dark select, 
+    html.dark textarea {
+      background-color: var(--card-bg) !important;
+      color: var(--primary-text) !important;
+      border-color: var(--border-color) !important;
+    }
+    html.dark input::placeholder,
+    html.dark textarea::placeholder {
+      color: var(--muted) !important;
+      opacity: 0.8;
+    }
+    html.dark select option {
+      background-color: var(--card-bg) !important;
+      color: var(--primary-text) !important;
+    }
+
+    /* 1. Page Loader */
+    #loader {
+      position: fixed;
+      inset: 0;
+      background-color: #FFFFFF;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      animation: slideUp 0.4s cubic-bezier(0.85, 0, 0.15, 1) forwards;
+      will-change: transform;
+      transform: translateZ(0);
+      backface-visibility: hidden;
+    }
+    #loader-logo {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: #2D7DD2;
+      font-size: 2.25rem;
+      font-weight: 800;
+      letter-spacing: 0.15em;
+      opacity: 0;
+      animation: fadeIn 0.4s ease-out forwards;
+      will-change: opacity, transform;
+      transform: translateZ(0);
+      backface-visibility: hidden;
+    }
+    @keyframes slideUp {
+      0% { transform: translateY(0) translateZ(0); }
+      75% { transform: translateY(0) translateZ(0); }
+      100% { transform: translateY(-100%) translateZ(0); visibility: hidden; }
+    }
+    @keyframes fadeIn {
+      0% { opacity: 0; transform: scale(0.97) translateZ(0); }
+      40% { opacity: 1; transform: scale(1) translateZ(0); }
+      100% { opacity: 1; transform: translateZ(0); }
+    }
+
+    /* 2. Scroll Animation Setup */
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(32px) scale(0.98) translateZ(0);
+      transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1), transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: transform, opacity;
+      backface-visibility: hidden;
+    }
+    .reveal-on-scroll.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1) translateZ(0);
+    }
+
+    /* 3. Hero Text Reveal & Watermark Animations */
+    .word-wrap {
+      display: inline-block;
+      overflow: hidden;
+      vertical-align: bottom;
+    }
+    .word {
+      display: inline-block;
+      transform: translateY(110%) translateZ(0);
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: transform;
+      backface-visibility: hidden;
+    }
+    .hero-active .word {
+      transform: translateY(0) translateZ(0);
+    }
+    .hero-subtext {
+      opacity: 0;
+      transform: translateY(20px) translateZ(0);
+      transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1), transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: opacity, transform;
+      backface-visibility: hidden;
+    }
+    .hero-active .hero-subtext {
+      opacity: 1;
+      transform: translateY(0) translateZ(0);
+      transition-delay: 0.15s;
+    }
+    .hero-cta {
+      opacity: 0;
+      transform: translateY(20px) translateZ(0);
+      transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1), transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: opacity, transform;
+      backface-visibility: hidden;
+    }
+    .hero-active .hero-cta {
+      opacity: 1;
+      transform: translateY(0) translateZ(0);
+      transition-delay: 0.25s;
+    }
+
+    /* Subtle Floating CTA Button Animation */
+    @keyframes floatCTA {
+      0%, 100% { transform: translateY(0) translateZ(0); }
+      50% { transform: translateY(-8px) translateZ(0); }
+    }
+    .animate-float {
+      animation: floatCTA 4.5s ease-in-out infinite;
+      will-change: transform;
+      transform: translateZ(0);
+      backface-visibility: hidden;
+    }
+
+    /* Background Watermark Infinite Slow Slide */
+    @keyframes movesLeft {
+      0%, 100% { transform: translateX(0) translateZ(0); }
+      50% { transform: translateX(-40px) translateZ(0); }
+    }
+    .animate-watermark {
+      display: inline-block;
+      animation: movesLeft 20s ease-in-out infinite;
+      will-change: transform;
+      transform: translateZ(0);
+      backface-visibility: hidden;
+    }
+
+    /* Hero heading draw line under load */
+    #hero-heading {
+      position: relative;
+    }
+    #hero-heading::after {
+      content: '';
+      position: absolute;
+      bottom: -12px;
+      left: calc(50% - 100px);
+      width: 200px;
+      height: 3px;
+      background-color: #2D7DD2;
+      border-radius: 99px;
+      transform: scaleX(0) translateZ(0);
+      transform-origin: left;
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      transition-delay: 0.35s;
+      will-change: transform;
+      backface-visibility: hidden;
+    }
+    .hero-active #hero-heading::after {
+      transform: scaleX(1) translateZ(0);
+    }
+
+    /* 4. Navbar Link Underline Animation */
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background-color: #2D7DD2;
+      transform: scaleX(0) translateZ(0);
+      transform-origin: left;
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: transform;
+      backface-visibility: hidden;
+    }
+    .nav-link:hover::after {
+      transform: scaleX(1) translateZ(0);
+    }
+
+    /* Navbar logo page load pulse once */
+    @keyframes logoPulse {
+      0%, 100% { transform: scale(1) translateZ(0); }
+      50% { transform: scale(1.08) translateZ(0); }
+    }
+    .logo-pulse-once {
+      animation: logoPulse 0.4s cubic-bezier(0.16, 1, 0.3, 1) 1;
+      animation-delay: 0.4s;
+      will-change: transform;
+      transform: translateZ(0);
+      backface-visibility: hidden;
+    }
+
+    /* 5. Service Card Stagger & Hover Animation */
+    .reveal-card {
+      opacity: 0;
+      transform: translateY(40px) scale(0.96) translateZ(0);
+      transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1), transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: transform, opacity;
+      backface-visibility: hidden;
+    }
+    .reveal-card.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1) translateZ(0);
+    }
+    .reveal-card.is-visible:nth-child(1) { transition-delay: 0s; }
+    .reveal-card.is-visible:nth-child(2) { transition-delay: 0.05s; }
+    .reveal-card.is-visible:nth-child(3) { transition-delay: 0.1s; }
+    .reveal-card.is-visible:nth-child(4) { transition-delay: 0.15s; }
+    .reveal-card.is-visible:nth-child(5) { transition-delay: 0.2s; }
+    .reveal-card.is-visible:nth-child(6) { transition-delay: 0.25s; }
+
+    .service-card {
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: transform, box-shadow, background-color;
+      transform: translateZ(0);
+      backface-visibility: hidden;
+    }
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 4px;
+      background-color: #2D7DD2;
+      transform: scaleY(0) translateZ(0);
+      transform-origin: bottom;
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: transform;
+      backface-visibility: hidden;
+    }
+    .service-card:hover {
+      transform: translateY(-8px) scale(1.02) translateZ(0);
+      background-color: #F0F6FC; /* very light blue hover background */
+      box-shadow: 0 20px 40px -15px rgba(45, 125, 210, 0.12);
+    }
+    .service-card:hover::before {
+      transform: scaleY(1) translateZ(0);
+    }
+    .service-card svg {
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: transform;
+      backface-visibility: hidden;
+    }
+    .service-card:hover svg {
+      transform: rotate(12deg) scale(1.1) translateZ(0);
+    }
+
+    /* Heading underline draw effect */
+    .heading-accent-line {
+      position: relative;
+      display: inline-block;
+    }
+    .heading-accent-line::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%) scaleX(0) translateZ(0);
+      width: 80px;
+      height: 3px;
+      border-radius: 99px;
+      background-color: #2D7DD2;
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      transform-origin: center;
+      will-change: transform;
+      backface-visibility: hidden;
+    }
+    .is-visible .heading-accent-line::after,
+    .hero-active .heading-accent-line::after,
+    .is-visible.heading-accent-line::after {
+      transform: translateX(-50%) scaleX(1) translateZ(0);
+    }
+
+    /* 6. Stats Cascade setup */
+    .reveal-stat-col {
+      opacity: 0;
+      transform: translateY(32px) scale(0.97) translateZ(0);
+      transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1), transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: transform, opacity;
+      backface-visibility: hidden;
+    }
+    .reveal-stat-col.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1) translateZ(0);
+    }
+    .reveal-stat-col.is-visible:nth-child(1) { transition-delay: 0s; }
+    .reveal-stat-col.is-visible:nth-child(2) { transition-delay: 0.05s; }
+    .reveal-stat-col.is-visible:nth-child(3) { transition-delay: 0.1s; }
+    .reveal-stat-col.is-visible:nth-child(4) { transition-delay: 0.15s; }
+
+    /* 7. How It Works Bounce & Line Draw */
+    @keyframes bounceOnce {
+      0%, 100% { transform: translateY(0) translateZ(0); }
+      40% { transform: translateY(-16px) translateZ(0); }
+      60% { transform: translateY(-8px) translateZ(0); }
+    }
+    .animate-bounce-once {
+      animation: bounceOnce 1s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+      will-change: transform;
+      transform: translateZ(0);
+      backface-visibility: hidden;
+    }
+    .draw-line {
+      transform: scaleX(1) !important;
+    }
+    .reveal-step-card {
+      opacity: 0;
+      transform: translateY(40px) scale(0.96) translateZ(0);
+      transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1), transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: transform, opacity;
+      backface-visibility: hidden;
+    }
+    .reveal-step-card.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1) translateZ(0);
+    }
+    .reveal-step-card.is-visible:nth-child(1) { transition-delay: 0.05s; }
+    .reveal-step-card.is-visible:nth-child(2) { transition-delay: 0.1s; }
+    .reveal-step-card.is-visible:nth-child(3) { transition-delay: 0.15s; }
+
+    /* 8. Portfolio Card Enhancements */
+    .portfolio-item {
+      opacity: 0;
+      transform: translateY(40px) translateZ(0);
+      transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1), transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: transform, opacity;
+      backface-visibility: hidden;
+    }
+    .portfolio-item.is-visible {
+      opacity: 1;
+      transform: translateY(0) translateZ(0);
+    }
+    
+    .portfolio-image {
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: transform;
+      transform: translateZ(0);
+      backface-visibility: hidden;
+    }
+    .portfolio-card-container {
+      border: 1px solid #EEF2F7;
+      transition: border-color 0.4s ease, box-shadow 0.4s ease;
+      will-change: border-color, box-shadow;
+      transform: translateZ(0);
+      backface-visibility: hidden;
+    }
+    .portfolio-card-container:hover {
+      border-color: #2D7DD2; /* Thin blue border appears on hover */
+      box-shadow: 0 10px 25px -5px rgba(45, 125, 210, 0.08);
+    }
+    .portfolio-card-container:hover .portfolio-image {
+      transform: scale(1.06) translateZ(0); /* Image scales 1.06 smoothly */
+    }
+
+    /* Blue gradient overlay slides up from bottom */
+    .overlay-gradient-blue {
+      background: linear-gradient(to top, rgba(45, 125, 210, 0.95) 0%, rgba(45, 125, 210, 0.45) 60%, rgba(45, 125, 210, 0) 100%);
+      transform: translateY(101%) translateZ(0);
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: transform;
+      backface-visibility: hidden;
+    }
+    .portfolio-card-container:hover .overlay-gradient-blue {
+      transform: translateY(0) translateZ(0);
+    }
+
+    /* Details slide up on hover */
+    .portfolio-details {
+      transform: translateY(24px) translateZ(0);
+      opacity: 0;
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: transform, opacity;
+      backface-visibility: hidden;
+    }
+    .portfolio-card-container:hover .portfolio-details {
+      transform: translateY(0) translateZ(0);
+      opacity: 1;
+    }
+
+    /* 9. Testimonial slide-ins and quotation sequencing */
+    .testimonial-card-left {
+      opacity: 0;
+      transform: translateX(-40px) translateZ(0);
+      transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1), transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: transform, opacity;
+      backface-visibility: hidden;
+    }
+    .testimonial-card-right {
+      opacity: 0;
+      transform: translateX(40px) translateZ(0);
+      transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1), transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: transform, opacity;
+      backface-visibility: hidden;
+    }
+    .testimonial-card-left.is-visible,
+    .testimonial-card-right.is-visible {
+      opacity: 1;
+      transform: translateX(0) translateZ(0);
+    }
+
+    .testimonial-quote {
+      opacity: 0;
+      transform: scale(0.4) rotate(-15deg) translateZ(0);
+      transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1), transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: transform, opacity;
+      backface-visibility: hidden;
+    }
+    .testimonial-content {
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      will-change: opacity;
+      transform: translateZ(0);
+      backface-visibility: hidden;
+    }
+    .is-visible .testimonial-quote {
+      opacity: 1;
+      transform: scale(1) rotate(0deg) translateZ(0);
+      transition-delay: 0.1s;
+    }
+    .is-visible .testimonial-content {
+      opacity: 1;
+      transition-delay: 0.2s;
+    }
+
+    /* 10. Contact Left heading slide */
+    .contact-slide-left {
+      opacity: 0;
+      transform: translateX(-40px) translateZ(0);
+      transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1), transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: transform, opacity;
+      backface-visibility: hidden;
+    }
+    .contact-slide-left.is-visible {
+      opacity: 1;
+      transform: translateX(0) translateZ(0);
+    }
+
+    /* Focus highlight blue border shadow ring on inputs */
+    input:focus, select:focus, textarea:focus {
+      border-color: #2D7DD2 !important;
+      box-shadow: 0 0 0 5px rgba(45, 125, 210, 0.15) !important;
+    }
+
+    /* Ripple Button Settings */
+    .ripple-btn {
+      position: relative;
+      overflow: hidden;
+    }
+    .ripple-span {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.4);
+      border-radius: 50%;
+      transform: scale(0) translateZ(0);
+      animation: ripple-animation 0.4s linear;
+      pointer-events: none;
+      will-change: transform;
+      backface-visibility: hidden;
+    }
+    @keyframes ripple-animation {
+      to {
+        transform: scale(4) translateZ(0);
+        opacity: 0;
+      }
+    }
+
+    /* Mobile media query to reduce animation complexity */
+    @media (max-width: 768px) {
+      .reveal-on-scroll,
+      .reveal-card,
+      .reveal-stat-col,
+      .reveal-step-card,
+      .portfolio-item,
+      .testimonial-card-left,
+      .testimonial-card-right,
+      .contact-slide-left {
+        transition-duration: 0s !important;
+        transform: none !important;
+        opacity: 1 !important;
+        animation: none !important;
+      }
+      .animate-float,
+      .animate-watermark {
+        animation: none !important;
+      }
+    }
+
+    /* Prefers Reduced Motion override */
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation-delay: 0s !important;
+        animation-duration: 0s !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0s !important;
+        scroll-behavior: auto !important;
+        will-change: none !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-brandBg text-primaryText font-sans selection:bg-accent/10 selection:text-accent overflow-x-hidden pt-20">
+
+  <!-- Scroll Progress Bar Indicator -->
+  <div id="scroll-progress-bar" class="fixed top-0 left-0 h-1 bg-accent w-full origin-left scale-x-0 z-[100]"></div>
+
+  <!-- Page Loader -->
+  <div id="loader">
+    <div id="loader-logo" class="logo-pulse-once">PURESPACE</div>
+  </div>
+
+  <!-- Navbar -->
+  <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 py-6 bg-transparent">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 flex justify-between items-center">
+      <a href="#" id="navbar-logo" class="logo-pulse-once font-heading font-extrabold text-primaryText text-2xl tracking-tight block">
+        PURESPACE<span class="text-accent">Co.</span>
+      </a>
+      
+      <nav class="hidden md:flex items-center space-x-8 font-sans text-sm font-medium">
+        <a href="#services" class="nav-link relative text-primaryText/80 hover:text-accent transition-colors duration-200 py-1">Services</a>
+        <a href="#about" class="nav-link relative text-primaryText/80 hover:text-accent transition-colors duration-200 py-1">Our Work</a>
+        <a href="#why-us" class="nav-link relative text-primaryText/80 hover:text-accent transition-colors duration-200 py-1">About</a>
+        <a href="#contact" class="nav-link relative text-primaryText/80 hover:text-accent transition-colors duration-200 py-1">Contact</a>
+        
+        <!-- Desktop Theme Toggle -->
+        <button id="theme-toggle-desktop" class="text-primaryText hover:text-accent focus:outline-none p-2 rounded-full border border-[#EEF2F7] hover:border-accent/40 bg-brandBg/60 transition-all duration-300 flex items-center justify-center cursor-pointer" aria-label="Toggle Dark Mode">
+          <!-- Moon icon -->
+          <svg class="moon-icon w-5 h-5 transition-transform duration-300 hover:rotate-12" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          <!-- Sun icon -->
+          <svg class="sun-icon w-5 h-5 transition-transform duration-300 hover:scale-110" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        </button>
+
+        <a href="#contact" class="bg-accent text-white px-5 py-2.5 rounded-full hover:bg-[#1E60A8] transition-colors duration-300 shadow-md">Book Now</a>
+      </nav>
+      
+      <!-- Mobile Area with Mobile Toggle + Menu Button -->
+      <div class="flex items-center gap-3 md:hidden">
+        <!-- Mobile Theme Toggle -->
+        <button id="theme-toggle-mobile" class="text-primaryText hover:text-accent focus:outline-none p-2 rounded-full border border-[#EEF2F7] hover:border-accent/40 bg-brandBg/60 transition-all duration-300 flex items-center justify-center cursor-pointer" aria-label="Toggle Dark Mode">
+          <!-- Moon icon -->
+          <svg class="moon-icon w-5 h-5 transition-transform duration-300" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          <!-- Sun icon -->
+          <svg class="sun-icon w-5 h-5 transition-transform duration-300" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        </button>
+
+        <button id="mobile-menu-btn" class="text-primaryText focus:outline-none p-1.5" aria-label="Toggle Menu">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    
+    <!-- Mobile Menu Container -->
+    <div id="mobile-menu" class="hidden md:hidden absolute top-full left-0 right-0 bg-white border-b border-[#EEF2F7] shadow-lg transition-all duration-300 transform origin-top scale-y-95 opacity-0">
+      <nav class="flex flex-col px-6 py-6 space-y-4 font-sans text-base font-semibold">
+        <a href="#services" class="mobile-link text-primaryText hover:text-accent transition-colors duration-200">Services</a>
+        <a href="#about" class="mobile-link text-primaryText hover:text-accent transition-colors duration-200">Our Work</a>
+        <a href="#why-us" class="mobile-link text-primaryText hover:text-accent transition-colors duration-200">About</a>
+        <a href="#contact" class="mobile-link text-primaryText hover:text-accent transition-colors duration-200">Contact</a>
+        <a href="#contact" class="mobile-link bg-accent text-white px-5 py-3 rounded-xl hover:bg-[#1E60A8] transition-colors duration-300 text-center">Book A Clean</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="hero" class="relative min-h-[90vh] md:min-h-screen bg-[#F7F9FC] flex flex-col justify-center items-center overflow-hidden px-6">
+    <!-- Watermark behind text -->
+    <div id="hero-watermark-container" class="absolute inset-0 flex items-center justify-center select-none pointer-events-none z-0">
+      <span class="font-heading font-extrabold text-[#E8EDF5] text-[18vw] tracking-widest leading-none select-none opacity-65 animate-watermark">CLEAN</span>
+    </div>
+    
+    <div class="max-w-4xl mx-auto text-center z-10 relative">
+      <h1 id="hero-heading" class="font-heading font-extrabold text-[40px] md:text-[80px] leading-[1.05] tracking-tight text-primaryText mb-8">
+        A Cleaner Space, A Clearer Mind
+      </h1>
+      <p class="hero-subtext font-sans text-base md:text-xl text-muted max-w-2xl mx-auto mb-10 leading-relaxed">
+        Professional cleaning services for homes and businesses — delivered with precision, luxury hospitality standards, and eco-friendly care.
+      </p>
+      <div class="hero-cta flex flex-col sm:flex-row justify-center items-center gap-4">
+        <a href="#contact" class="w-full sm:w-auto px-8 py-4 bg-accent text-white font-semibold rounded-full hover:bg-[#1E60A8] shadow-lg shadow-accent/15 transition-all duration-300 text-center animate-float">
+          Book A Clean
+        </a>
+        <a href="#about" class="w-full sm:w-auto px-8 py-4 border-2 border-accent text-accent font-semibold rounded-full hover:bg-accent hover:text-white transition-all duration-300 text-center animate-float" style="animation-delay: 0.25s">
+          See Our Work
+        </a>
+      </div>
+    </div>
+
+    <!-- Floating Badge -->
+    <div class="absolute bottom-8 right-6 md:right-12 z-20 bg-white border border-[#EEF2F7] rounded-full px-5 py-3 shadow-md flex items-center gap-2 hover:translate-y-[-2px] transition-transform duration-300">
+      <span class="text-amber-400">★</span>
+      <span class="font-sans text-xs md:text-sm font-semibold text-primaryText">500+ Happy Clients</span>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section id="services" class="bg-white py-20 md:py-32 scroll-mt-20">
+    <div class="max-w-7xl mx-auto px-6 md:px-12">
+      <!-- Section Header -->
+      <div class="text-center max-w-lg mx-auto mb-16 md:mb-24 reveal-on-scroll">
+        <span class="text-xs uppercase tracking-widest text-accent font-bold mb-2 block">Premium Solutions</span>
+        <h2 class="font-heading font-bold text-3xl md:text-5xl text-primaryText tracking-tight heading-accent-line">What We Clean</h2>
+      </div>
+
+      <!-- Services Grid -->
+      <div id="services-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- Card 1 -->
+        <div class="service-card reveal-card bg-brandBg rounded-2xl p-8 border border-[#EEF2F7] group">
+          <div class="w-12 h-12 rounded-xl bg-accent/5 flex items-center justify-center text-accent mb-6 group-hover:bg-accent group-hover:text-white transition-all duration-300">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          </div>
+          <h3 class="font-heading font-bold text-xl text-primaryText mb-3">Home Cleaning</h3>
+          <p class="font-sans text-sm text-muted leading-relaxed">Pristine and meticulously detailed care for luxury villas, apartments, and residential spaces.</p>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="service-card reveal-card bg-brandBg rounded-2xl p-8 border border-[#EEF2F7] group">
+          <div class="w-12 h-12 rounded-xl bg-accent/5 flex items-center justify-center text-accent mb-6 group-hover:bg-accent group-hover:text-white transition-all duration-300">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6"><rect x="2" y="2" width="20" height="20" rx="2" ry="2"/><path d="M9 22V12h6v10"/><path d="M8 6h.01"/><path d="M16 6h.01"/><path d="M8 10h.01"/><path d="M16 10h.01"/><path d="M12 6h.01"/></svg>
+          </div>
+          <h3 class="font-heading font-bold text-xl text-primaryText mb-3">Office Cleaning</h3>
+          <p class="font-sans text-sm text-muted leading-relaxed">Executive-level corporate sanitation ensuring fresh, healthy, and highly productive environments.</p>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="service-card reveal-card bg-brandBg rounded-2xl p-8 border border-[#EEF2F7] group">
+          <div class="w-12 h-12 rounded-xl bg-accent/5 flex items-center justify-center text-accent mb-6 group-hover:bg-accent group-hover:text-white transition-all duration-300">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275Z"/></svg>
+          </div>
+          <h3 class="font-heading font-bold text-xl text-primaryText mb-3">Deep Cleaning</h3>
+          <p class="font-sans text-sm text-muted leading-relaxed">Comprehensive high-pressure reset scrubbing all overlooked corners, grout lines, and vents.</p>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="service-card reveal-card bg-brandBg rounded-2xl p-8 border border-[#EEF2F7] group">
+          <div class="w-12 h-12 rounded-xl bg-accent/5 flex items-center justify-center text-accent mb-6 group-hover:bg-accent group-hover:text-white transition-all duration-300">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6"><path d="M12.8 19.6A2 2 0 1 0 14 16H2"/><path d="M17.5 8a2.5 2.5 0 1 1 2 4H2"/><path d="M9.8 4.4A2 2 0 1 1 11 7H2"/></svg>
+          </div>
+          <h3 class="font-heading font-bold text-xl text-primaryText mb-3">Carpet Cleaning</h3>
+          <p class="font-sans text-sm text-muted leading-relaxed">Deep structural fabric extraction that lifts deep-seated pathogens and stubborn stains cleanly.</p>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="service-card reveal-card bg-brandBg rounded-2xl p-8 border border-[#EEF2F7] group">
+          <div class="w-12 h-12 rounded-xl bg-accent/5 flex items-center justify-center text-accent mb-6 group-hover:bg-accent group-hover:text-white transition-all duration-300">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="M4.93 4.93l1.41 1.41"/><path d="M17.66 17.66l1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/></svg>
+          </div>
+          <h3 class="font-heading font-bold text-xl text-primaryText mb-3">Window Cleaning</h3>
+          <p class="font-sans text-sm text-muted leading-relaxed">Streak-free chemical washing for internal and external window panes, reflecting luxury detail.</p>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="service-card reveal-card bg-brandBg rounded-2xl p-8 border border-[#EEF2F7] group">
+          <div class="w-12 h-12 rounded-xl bg-accent/5 flex items-center justify-center text-accent mb-6 group-hover:bg-accent group-hover:text-white transition-all duration-300">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6"><path d="m21 2-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5"/></svg>
+          </div>
+          <h3 class="font-heading font-bold text-xl text-primaryText mb-3">Move-In/Out Cleaning</h3>
+          <p class="font-sans text-sm text-muted leading-relaxed">Sanitization protocols matching strict moving and tenant lease transition standards.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Choose Us (Stats Display) -->
+  <section id="why-us" class="bg-sectionBg py-20 md:py-32 scroll-mt-20">
+    <div class="max-w-7xl mx-auto px-6 md:px-12">
+      <div id="stats-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8">
+        <!-- Stat Column 1 -->
+        <div class="stat-col reveal-stat-col text-center flex flex-col items-center">
+          <span class="stat-number font-heading font-extrabold text-[72px] md:text-[80px] text-accent leading-none mb-3 block" data-target="8" data-plus="true">0+</span>
+          <span class="font-sans text-xs tracking-wider uppercase font-semibold text-muted">Years Experience</span>
+        </div>
+        
+        <!-- Stat Column 2 -->
+        <div class="stat-col reveal-stat-col text-center flex flex-col items-center">
+          <span class="stat-number font-heading font-extrabold text-[72px] md:text-[80px] text-accent leading-none mb-3 block" data-target="500" data-plus="true">0+</span>
+          <span class="font-sans text-xs tracking-wider uppercase font-semibold text-muted">Clients Served</span>
+        </div>
+        
+        <!-- Stat Column 3 -->
+        <div class="stat-col reveal-stat-col text-center flex flex-col items-center">
+          <span class="stat-number font-heading font-extrabold text-[72px] md:text-[80px] text-accent leading-none mb-3 block" data-target="100" data-percentage="true">0%</span>
+          <span class="font-sans text-xs tracking-wider uppercase font-semibold text-muted">Satisfaction</span>
+        </div>
+        
+        <!-- Stat Column 4 -->
+        <div class="stat-col reveal-stat-col text-center flex flex-col items-center">
+          <span class="stat-number font-heading font-extrabold text-[72px] md:text-[80px] text-accent leading-none mb-3 block" data-target="100" data-percentage="true">0%</span>
+          <span class="font-sans text-xs tracking-wider uppercase font-semibold text-muted">Eco-Friendly Products</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works Section -->
+  <section class="bg-white py-20 md:py-32 reveal-on-scroll">
+    <div class="max-w-7xl mx-auto px-6 md:px-12">
+      <!-- Section Header -->
+      <div class="text-center max-w-lg mx-auto mb-16 md:mb-24">
+        <span class="text-xs uppercase tracking-widest text-accent font-bold mb-2 block">Our Design</span>
+        <h2 class="font-heading font-bold text-3xl md:text-5xl text-primaryText tracking-tight heading-accent-line">How It Works</h2>
+      </div>
+      
+      <!-- Horizontal Connected Row -->
+      <div id="how-it-works-section" class="relative">
+        <!-- Connecting Line that draws left to right -->
+        <div class="hidden md:block absolute top-[40px] left-[16.6%] right-[16.6%] h-0.5 bg-[#EEF2F7] z-0 overflow-hidden">
+          <div id="how-it-works-line" class="h-full bg-accent w-full origin-left scale-x-0 transition-transform duration-[0.4s] ease-out"></div>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-12 z-10 relative max-w-5xl mx-auto">
+          <!-- Step 1 -->
+          <div class="step-card reveal-step-card flex flex-col items-center text-center">
+            <div class="step-icon-wrapper w-20 h-20 rounded-full bg-brandBg border border-[#EEF2F7] shadow-sm flex items-center justify-center text-accent mb-6 z-10 hover:border-accent hover:shadow-lg hover:shadow-accent/5 transition-all duration-300">
+              <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 15l-5 5-5-5"/><path d="M10 20V4"/></svg>
+            </div>
+            <span class="font-heading font-semibold text-xs text-accent uppercase tracking-widest mb-2">Step 01</span>
+            <h3 class="font-heading font-bold text-xl text-primaryText mb-3">Book Online</h3>
+            <p class="font-sans text-sm text-muted max-w-xs leading-relaxed">
+              Schedule your desired custom service slot in seconds via our fluid reservation interface.
+            </p>
+          </div>
+          
+          <!-- Step 2 -->
+          <div class="step-card reveal-step-card flex flex-col items-center text-center">
+            <div class="step-icon-wrapper w-20 h-20 rounded-full bg-brandBg border border-[#EEF2F7] shadow-sm flex items-center justify-center text-accent mb-6 z-10 hover:border-accent hover:shadow-lg hover:shadow-accent/5 transition-all duration-300">
+              <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+            </div>
+            <span class="font-heading font-semibold text-xs text-accent uppercase tracking-widest mb-2">Step 02</span>
+            <h3 class="font-heading font-bold text-xl text-primaryText mb-3">We Show Up</h3>
+            <p class="font-sans text-sm text-muted max-w-xs leading-relaxed">
+              A vetted, bonded field team arrives on time fully equipped with professional tools.
+            </p>
+          </div>
+          
+          <!-- Step 3 -->
+          <div class="step-card reveal-step-card flex flex-col items-center text-center">
+            <div class="step-icon-wrapper w-20 h-20 rounded-full bg-brandBg border border-[#EEF2F7] shadow-sm flex items-center justify-center text-accent mb-6 z-10 hover:border-accent hover:shadow-lg hover:shadow-accent/5 transition-all duration-300">
+              <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+            </div>
+            <span class="font-heading font-semibold text-xs text-accent uppercase tracking-widest mb-2">Step 03</span>
+            <h3 class="font-heading font-bold text-xl text-primaryText mb-3">You Relax</h3>
+            <p class="font-sans text-sm text-muted max-w-xs leading-relaxed">
+              Sit back and breathe pure wellness. Experience a luxury-grade restoration.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Portfolio / Gallery Section -->
+  <section id="about" class="bg-brandBg py-20 md:py-32 scroll-mt-20">
+    <div id="portfolio-section" class="max-w-7xl mx-auto px-6 md:px-12">
+      <!-- Section Header -->
+      <div class="text-center max-w-lg mx-auto mb-16 md:mb-24 reveal-on-scroll">
+        <span class="text-xs uppercase tracking-widest text-accent font-bold mb-2 block">Our Dedication</span>
+        <h2 class="font-heading font-bold text-3xl md:text-5xl text-primaryText tracking-tight heading-accent-line">Our Work</h2>
+      </div>
+
+      <!-- Portfolio Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- Item 1 -->
+        <div class="portfolio-item portfolio-card-container relative overflow-hidden rounded-2xl bg-white aspect-[4/3] shadow-sm">
+          <div class="w-full h-full overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=800&q=80" alt="Tribeca Loft" class="portfolio-image w-full h-full object-cover" loading="lazy" decoding="async">
+          </div>
+          <div class="overlay-gradient-blue absolute inset-0 z-10"></div>
+          <div class="portfolio-details absolute inset-0 flex flex-col justify-end p-6 z-20">
+            <span class="text-xs font-semibold uppercase tracking-widest text-[#4CAF82] mb-1">Deep Clean</span>
+            <h4 class="font-heading font-bold text-white text-xl">Tribeca Loft Sanctuary</h4>
+            <p class="font-sans text-xs text-gray-300 mt-1">Penthouse residence, Tribeca Office</p>
+          </div>
+        </div>
+
+        <!-- Item 2 -->
+        <div class="portfolio-item portfolio-card-container relative overflow-hidden rounded-2xl bg-white aspect-[4/3] shadow-sm">
+          <div class="w-full h-full overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80" alt="Executive Suite" class="portfolio-image w-full h-full object-cover" loading="lazy" decoding="async">
+          </div>
+          <div class="overlay-gradient-blue absolute inset-0 z-10"></div>
+          <div class="portfolio-details absolute inset-0 flex flex-col justify-end p-6 z-20">
+            <span class="text-xs font-semibold uppercase tracking-widest text-accent mb-1">Workspace</span>
+            <h4 class="font-heading font-bold text-white text-xl">Executive Boardroom Care</h4>
+            <p class="font-sans text-xs text-gray-300 mt-1">Financial District Headquarters</p>
+          </div>
+        </div>
+
+        <!-- Item 3 -->
+        <div class="portfolio-item portfolio-card-container relative overflow-hidden rounded-2xl bg-white aspect-[4/3] shadow-sm">
+          <div class="w-full h-full overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=800&q=80" alt="Kitchen Space" class="portfolio-image w-full h-full object-cover" loading="lazy" decoding="async">
+          </div>
+          <div class="overlay-gradient-blue absolute inset-0 z-10"></div>
+          <div class="portfolio-details absolute inset-0 flex flex-col justify-end p-6 z-20">
+            <span class="text-xs font-semibold uppercase tracking-widest text-[#4CAF82] mb-1">Restoration</span>
+            <h4 class="font-heading font-bold text-white text-xl">Greenpoint Kitchen Reset</h4>
+            <p class="font-sans text-xs text-gray-300 mt-1">Stain Extraction & Steam</p>
+          </div>
+        </div>
+
+        <!-- Item 4 -->
+        <div class="portfolio-item portfolio-card-container relative overflow-hidden rounded-2xl bg-white aspect-[4/3] shadow-sm">
+          <div class="w-full h-full overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1507652313519-d4e9174996dd?auto=format&fit=crop&w=800&q=80" alt="Panoramic Windows" class="portfolio-image w-full h-full object-cover" loading="lazy" decoding="async">
+          </div>
+          <div class="overlay-gradient-blue absolute inset-0 z-10"></div>
+          <div class="portfolio-details absolute inset-0 flex flex-col justify-end p-6 z-20">
+            <span class="text-xs font-semibold uppercase tracking-widest text-[#4CAF82] mb-1">Panoramas</span>
+            <h4 class="font-heading font-bold text-white text-xl">DUMBO Glass Washing</h4>
+            <p class="font-sans text-xs text-gray-300 mt-1">Skyline View Clean, Brooklyn</p>
+          </div>
+        </div>
+
+        <!-- Item 5 -->
+        <div class="portfolio-item portfolio-card-container relative overflow-hidden rounded-2xl bg-white aspect-[4/3] shadow-sm">
+          <div class="w-full h-full overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=800&q=80" alt="Luxury Retail" class="portfolio-image w-full h-full object-cover" loading="lazy" decoding="async">
+          </div>
+          <div class="overlay-gradient-blue absolute inset-0 z-10"></div>
+          <div class="portfolio-details absolute inset-0 flex flex-col justify-end p-6 z-20">
+            <span class="text-xs font-semibold uppercase tracking-widest text-accent mb-1">Retail</span>
+            <h4 class="font-heading font-bold text-white text-xl">Soho Boutique Maintenance</h4>
+            <p class="font-sans text-xs text-gray-300 mt-1">High-Traffic Polishing</p>
+          </div>
+        </div>
+
+        <!-- Item 6 -->
+        <div class="portfolio-item portfolio-card-container relative overflow-hidden rounded-2xl bg-white aspect-[4/3] shadow-sm">
+          <div class="w-full h-full overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=800&q=80" alt="Brownstone Move" class="portfolio-image w-full h-full object-cover" loading="lazy" decoding="async">
+          </div>
+          <div class="overlay-gradient-blue absolute inset-0 z-10"></div>
+          <div class="portfolio-details absolute inset-0 flex flex-col justify-end p-6 z-20">
+            <span class="text-xs font-semibold uppercase tracking-widest text-accent mb-1">Key Swap</span>
+            <h4 class="font-heading font-bold text-white text-xl">Pristine Condo Moving</h4>
+            <p class="font-sans text-xs text-gray-300 mt-1">Move Out Sanitation, Chelsea</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section id="testimonials" class="bg-sectionBg py-20 md:py-32 scroll-mt-20">
+    <div class="max-w-7xl mx-auto px-6 md:px-12">
+      <!-- Section Header -->
+      <div class="text-center max-w-lg mx-auto mb-16 md:mb-24 reveal-on-scroll">
+        <span class="text-xs uppercase tracking-widest text-accent font-bold mb-2 block">Real Stories</span>
+        <h2 class="font-heading font-bold text-3xl md:text-5xl text-primaryText tracking-tight heading-accent-line">Our Testimonials</h2>
+      </div>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- Testimonial 1 -->
+        <div class="testimonial-card-left bg-white rounded-2xl p-8 shadow-sm hover:shadow-md transition-shadow duration-300 border border-[#EEF2F7] relative flex flex-col justify-between">
+          <span class="testimonial-quote font-heading font-black text-6xl text-accent/10 absolute top-4 right-6 select-none pointer-events-none">”</span>
+          <div class="testimonial-content flex flex-col justify-between h-full">
+            <div>
+              <div class="flex text-amber-400 gap-1 mb-6">
+                <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+              </div>
+              <p class="font-sans text-sm md:text-base text-primaryText leading-relaxed mb-6 italic">
+                "The crew cleaned our Soho multi-level loft space with absolute, surgical precision. It feels more akin to standard luxury resort checkout services than local deep cleans."
+              </p>
+            </div>
+            <div>
+              <h4 class="font-heading font-bold text-primaryText text-base">Charlotte Vance</h4>
+              <span class="font-sans text-xs text-muted block mt-0.5">Soho Resident</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Testimonial 2 -->
+        <div class="testimonial-card-right bg-white rounded-2xl p-8 shadow-sm hover:shadow-md transition-shadow duration-300 border border-[#EEF2F7] relative flex flex-col justify-between">
+          <span class="testimonial-quote font-heading font-black text-6xl text-accent/10 absolute top-4 right-6 select-none pointer-events-none">”</span>
+          <div class="testimonial-content flex flex-col justify-between h-full">
+            <div>
+              <div class="flex text-amber-400 gap-1 mb-6">
+                <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+              </div>
+              <p class="font-sans text-sm md:text-base text-primaryText leading-relaxed mb-6 italic">
+                "Finding commercial cleaners with this scale of professionalism is tough. Our physical tech labs remain pristine and well-sanitized daily since partner onboarding."
+              </p>
+            </div>
+            <div>
+              <h4 class="font-heading font-bold text-primaryText text-base">Robert Chen</h4>
+              <span class="font-sans text-xs text-muted block mt-0.5">Operations Director, Apex Media</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Testimonial 3 -->
+        <div class="testimonial-card-left bg-white rounded-2xl p-8 shadow-sm hover:shadow-md transition-shadow duration-300 border border-[#EEF2F7] relative flex flex-col justify-between">
+          <span class="testimonial-quote font-heading font-black text-6xl text-accent/10 absolute top-4 right-6 select-none pointer-events-none">”</span>
+          <div class="testimonial-content flex flex-col justify-between h-full">
+            <div>
+              <div class="flex text-amber-400 gap-1 mb-6">
+                <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+              </div>
+              <p class="font-sans text-sm md:text-base text-primaryText leading-relaxed mb-6 italic">
+                "Phenomenal detail. They saved my lease return deposit by scrubbing age-old kitchen vent grid stains completely. Simply elite execution."
+              </p>
+            </div>
+            <div>
+              <h4 class="font-heading font-bold text-primaryText text-base">Sophia Larsson</h4>
+              <span class="font-sans text-xs text-muted block mt-0.5">West Village Tenant</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact / Booking Section -->
+  <section id="contact" class="bg-white py-20 md:py-32 scroll-mt-20">
+    <div class="max-w-7xl mx-auto px-6 md:px-12">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+        <!-- Left Column -->
+        <div class="contact-slide-left">
+          <span class="text-xs uppercase tracking-widest text-accent font-bold mb-2 block">REACH OUT</span>
+          <h2 class="font-heading font-bold text-3xl md:text-5xl text-primaryText tracking-tight mb-8 leading-[1.1] heading-accent-line">
+            Ready For A Cleaner Space?
+          </h2>
+          <p class="font-sans text-muted text-base md:text-lg mb-10 leading-relaxed max-w-md">
+            Custom cleaning queries require specialized client services. Submit your details and a representative will deliver a transparent calculation in 2 hours.
+          </p>
+          
+          <div class="space-y-6">
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 rounded-xl bg-accent/5 flex items-center justify-center text-accent shrink-0">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </div>
+              <div>
+                <span class="font-sans text-xs text-muted block uppercase tracking-wider font-semibold">Call Direct</span>
+                <a href="tel:+18005550199" class="font-heading font-bold text-primaryText hover:text-accent transition-colors duration-200 text-lg mt-0.5 block">
+                  +1 (800) 555-0199
+                </a>
+              </div>
+            </div>
+            
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 rounded-xl bg-accent/5 flex items-center justify-center text-accent shrink-0">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              </div>
+              <div>
+                <span class="font-sans text-xs text-muted block uppercase tracking-wider font-semibold">Email Representative</span>
+                <a href="mailto:hello@purespace.co" class="font-heading font-bold text-primaryText hover:text-accent transition-colors duration-200 text-lg mt-0.5 block">
+                  hello@purespace.co
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Right Column Form -->
+        <div class="bg-brandBg rounded-2xl p-8 border border-[#EEF2F7] shadow-sm">
+          <form id="booking-form" class="space-y-5" novalidate>
+            <div id="form-feedback" class="hidden rounded-xl p-4 text-sm font-medium"></div>
+            
+            <div>
+              <label for="fullName" class="block font-sans text-xs font-semibold text-primaryText uppercase tracking-wider mb-2">Full Name</label>
+              <input type="text" id="fullName" name="fullName" required placeholder="Johnathan Doe" class="w-full px-4 py-3 bg-white border border-[#EEF2F7] rounded-xl font-sans text-base md:text-sm text-primaryText focus:outline-none focus:border-accent transition-all duration-200">
+              <p id="fullName-err" class="hidden text-red-500 text-xs mt-1 font-semibold">Please enter your name</p>
+            </div>
+            
+            <div>
+              <label for="phoneNumber" class="block font-sans text-xs font-semibold text-primaryText uppercase tracking-wider mb-2">Phone Number</label>
+              <input type="tel" id="phoneNumber" name="phoneNumber" required placeholder="(555) 000-0000" class="w-full px-4 py-3 bg-white border border-[#EEF2F7] rounded-xl font-sans text-base md:text-sm text-primaryText focus:outline-none focus:border-accent transition-all duration-200">
+              <p id="phoneNumber-err" class="hidden text-red-500 text-xs mt-1 font-semibold">Please enter a valid phone number</p>
+            </div>
+            
+            <div>
+              <label for="serviceType" class="block font-sans text-xs font-semibold text-primaryText uppercase tracking-wider mb-2">Service Type</label>
+              <div class="relative">
+                <select id="serviceType" name="serviceType" required class="w-full px-4 py-3 bg-white border border-[#EEF2F7] rounded-xl font-sans text-base md:text-sm text-primaryText focus:outline-none focus:border-accent transition-all duration-200 appearance-none">
+                  <option value="" disabled selected>Select service</option>
+                  <option value="home">Home Cleaning</option>
+                  <option value="office">Office Cleaning</option>
+                  <option value="deep">Deep Cleaning</option>
+                  <option value="carpet">Carpet Cleaning</option>
+                  <option value="window">Window Cleaning</option>
+                  <option value="move">Move-In / Move-Out</option>
+                </select>
+                <div class="pointer-events-none absolute inset-y-0 right-4 flex items-center text-muted">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4"><path d="m6 9 6 6 6-6"/></svg>
+                </div>
+              </div>
+              <p id="serviceType-err" class="hidden text-red-500 text-xs mt-1 font-semibold">Please select a service type</p>
+            </div>
+            
+            <div>
+              <label for="preferredDate" class="block font-sans text-xs font-semibold text-primaryText uppercase tracking-wider mb-2">Preferred Date</label>
+              <input type="date" id="preferredDate" name="preferredDate" required class="w-full px-4 py-3 bg-white border border-[#EEF2F7] rounded-xl font-sans text-base md:text-sm text-primaryText focus:outline-none focus:border-accent transition-all duration-200">
+              <p id="preferredDate-err" class="hidden text-red-500 text-xs mt-1 font-semibold">Please select your preferred date</p>
+            </div>
+            
+            <div>
+              <label for="message" class="block font-sans text-xs font-semibold text-primaryText uppercase tracking-wider mb-2">Message</label>
+              <textarea id="message" name="message" rows="3" placeholder="Additional details..." class="w-full px-4 py-3 bg-white border border-[#EEF2F7] rounded-xl font-sans text-base md:text-sm text-primaryText focus:outline-none focus:border-accent transition-all duration-200 resize-none"></textarea>
+            </div>
+            
+            <button type="submit" class="w-full py-4 bg-accent text-white font-semibold rounded-xl hover:bg-[#1E60A8] transition-colors duration-300 shadow-md shadow-accent/15 cursor-pointer">
+              Submit Estimate Request
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="footer" class="bg-darkFooter text-white py-16 relative overflow-hidden">
+    <!-- Animated top line across footer -->
+    <div id="footer-top-line" class="absolute top-0 left-0 h-0.5 bg-accent w-full origin-left scale-x-0 transition-transform duration-[0.4s] ease-out"></div>
+
+    <div class="max-w-7xl mx-auto px-6 md:px-12 flex flex-col justify-between">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+        <!-- Logo Column -->
+        <div>
+          <a href="#" class="font-heading font-extrabold text-2xl tracking-tight block mb-4">
+            PURESPACE<span class="text-accent">Co.</span>
+          </a>
+          <p class="font-sans text-gray-400 text-sm leading-relaxed mb-6 max-w-xs">
+            Luxury-minded sanitation and meticulous organization built to high hospitality specifications.
+          </p>
+          <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-semibold text-accentGreen">
+            <span class="w-2 h-2 rounded-full bg-accentGreen"></span> Eco-friendly & fully insured
+          </span>
+        </div>
+        
+        <!-- Quick links -->
+        <div>
+          <h4 class="font-heading font-semibold text-sm uppercase tracking-wider text-gray-300 mb-5">Solutions</h4>
+          <ul class="space-y-3 text-sm text-gray-400 font-sans">
+            <li><a href="#services" class="hover:text-accent transition-colors duration-200">Home Cleaning</a></li>
+            <li><a href="#services" class="hover:text-accent transition-colors duration-200">Office Spaces</a></li>
+            <li><a href="#services" class="hover:text-accent transition-colors duration-200">Heavy Scrubbing</a></li>
+            <li><a href="#services" class="hover:text-accent transition-colors duration-200">Fibre Extractions</a></li>
+          </ul>
+        </div>
+        
+        <!-- Company links -->
+        <div>
+          <h4 class="font-heading font-semibold text-sm uppercase tracking-wider text-gray-300 mb-5">Company</h4>
+          <ul class="space-y-3 text-sm text-gray-400 font-sans">
+            <li><a href="#about" class="hover:text-accent transition-colors duration-200">Our Portfolio</a></li>
+            <li><a href="#why-us" class="hover:text-accent transition-colors duration-200">About Vetting</a></li>
+            <li><a href="#testimonials" class="hover:text-accent transition-colors duration-200">Client Reviews</a></li>
+            <li><a href="#contact" class="hover:text-accent transition-colors duration-200">Calculate Quote</a></li>
+          </ul>
+        </div>
+        
+        <!-- Vetting Info -->
+        <div>
+          <h4 class="font-heading font-semibold text-sm uppercase tracking-wider text-gray-300 mb-5">Trust & Standard</h4>
+          <p class="font-sans text-gray-400 text-sm leading-relaxed">
+            All physical field operatives submit to bi-annual clinical training and national background vetting, operating with full general liability assurances.
+          </p>
+        </div>
+      </div>
+      
+      <!-- Bottom Section -->
+      <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+        <span class="font-sans text-xs text-gray-500">
+          © 2025 PureSpace Co. All rights reserved.
+        </span>
+        <div class="flex gap-6 text-xs text-gray-500 font-sans">
+          <a href="#" class="hover:text-gray-300 transition-colors">Privacy Policy</a>
+          <a href="#" class="hover:text-gray-300 transition-colors">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Embedded JS Logic -->
+  <script>
+    // 0. Set and apply dark mode theme immediately to avoid style flicker on initial paint
+    const savedTheme = localStorage.getItem("theme");
+    if (savedTheme === "dark" || (!savedTheme && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+      document.documentElement.classList.add("dark");
+    } else {
+      document.documentElement.classList.remove("dark");
+    }
+
+    // Force browser to start at top on reload and prevent auto-scroll restoration
+    if ('scrollRestoration' in history) {
+      history.scrollRestoration = 'manual';
+    }
+    window.scrollTo(0, 0);
+
+    document.addEventListener("DOMContentLoaded", () => {
+      // 0. Setup Desktop & Mobile Theme Toggles
+      const toggleTheme = () => {
+        const isDark = document.documentElement.classList.toggle("dark");
+        localStorage.setItem("theme", isDark ? "dark" : "light");
+      };
+
+      const themeToggleDesktop = document.getElementById("theme-toggle-desktop");
+      const themeToggleMobile = document.getElementById("theme-toggle-mobile");
+
+      if (themeToggleDesktop) themeToggleDesktop.addEventListener("click", toggleTheme);
+      if (themeToggleMobile) themeToggleMobile.addEventListener("click", toggleTheme);
+
+      // Force scroll to top immediately in DOMContentLoaded to override browser focus/scroll retention
+      window.scrollTo(0, 0);
+      if (window.location.hash) {
+        // Smoothly clear the hash on initial load/reload so it doesn't jump
+        history.replaceState(null, null, ' ');
+      }
+
+      // A. Scroll Progress Bar Indicator Update
+      const progressBar = document.getElementById("scroll-progress-bar");
+      if (progressBar) {
+        progressBar.style.willChange = "transform";
+      }
+      window.addEventListener("scroll", () => {
+        const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+        const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        const scrolled = height > 0 ? (winScroll / height) : 0;
+        if (progressBar) {
+          progressBar.style.transform = `scaleX(${scrolled}) translateZ(0)`;
+        }
+      }, { passive: true });
+
+      // B. Custom Eased Smooth Scrolling Handler
+      const smoothScrollTo = (targetId) => {
+        const targetElement = document.getElementById(targetId);
+        if (!targetElement) return;
+
+        const navbarHeight = 85; // accounts for fixed header height
+        const targetPosition = targetElement.getBoundingClientRect().top + window.pageYOffset - navbarHeight;
+        const startPosition = window.pageYOffset;
+        const distance = targetPosition - startPosition;
+        let startTime = null;
+        const duration = 1250; // Luxurious 1.25s smooth ease sweep
+
+        // Easing cubic spline: easeInOutCubic
+        const easeInOutCubic = (t) => {
+          return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+        };
+
+        const animationLoop = (currentTime) => {
+          if (startTime === null) startTime = currentTime;
+          const timeElapsed = currentTime - startTime;
+          const run = easeInOutCubic(Math.min(timeElapsed / duration, 1));
+          
+          window.scrollTo(0, startPosition + distance * run);
+
+          if (timeElapsed < duration) {
+            requestAnimationFrame(animationLoop);
+          } else {
+            // Safe URL hash updates without content jumps
+            if (targetId) {
+              history.pushState(null, null, `#${targetId}`);
+            }
+          }
+        };
+
+        requestAnimationFrame(animationLoop);
+      };
+
+      const smoothScrollToTop = () => {
+        const startPosition = window.pageYOffset;
+        let startTime = null;
+        const duration = 1000;
+
+        const easeInOutCubic = (t) => {
+          return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+        };
+
+        const animationLoop = (currentTime) => {
+          if (startTime === null) startTime = currentTime;
+          const timeElapsed = currentTime - startTime;
+          const run = easeInOutCubic(Math.min(timeElapsed / duration, 1));
+          
+          window.scrollTo(0, startPosition * (1 - run));
+
+          if (timeElapsed < duration) {
+            requestAnimationFrame(animationLoop);
+          } else {
+            history.pushState(null, null, " ");
+          }
+        };
+
+        requestAnimationFrame(animationLoop);
+      };
+
+      // Select all local anchor links
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener("click", function(e) {
+          const href = this.getAttribute("href");
+          if (href === "#") {
+            e.preventDefault();
+            smoothScrollToTop();
+          } else {
+            const targetId = href.substring(1);
+            if (targetId && document.getElementById(targetId)) {
+              e.preventDefault();
+              smoothScrollTo(targetId);
+            }
+          }
+        });
+      });
+      
+      // 1. Navbar Scroll Transition
+      const navbar = document.getElementById("navbar");
+      window.addEventListener("scroll", () => {
+        if (window.scrollY > 40) {
+          navbar.classList.remove("bg-transparent", "py-6");
+          navbar.classList.add("bg-white", "shadow-sm", "py-4", "border-b", "border-[#EEF2F7]");
+        } else {
+          navbar.classList.add("bg-transparent", "py-6");
+          navbar.classList.remove("bg-white", "shadow-sm", "py-4", "border-b", "border-[#EEF2F7]");
+        }
+      }, { passive: true });
+
+      // 2. Mobile Menu Toggle
+      const mobileBtn = document.getElementById("mobile-menu-btn");
+      const mobileMenu = document.getElementById("mobile-menu");
+      mobileBtn.addEventListener("click", () => {
+        const isHidden = mobileMenu.classList.contains("hidden");
+        if (isHidden) {
+          mobileMenu.classList.remove("hidden");
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              mobileMenu.classList.remove("scale-y-95", "opacity-0");
+              mobileMenu.classList.add("scale-y-100", "opacity-100");
+            });
+          });
+        } else {
+          mobileMenu.classList.remove("scale-y-100", "opacity-100");
+          mobileMenu.classList.add("scale-y-95", "opacity-0");
+          setTimeout(() => {
+            mobileMenu.classList.add("hidden");
+          }, 250);
+        }
+      });
+      document.querySelectorAll(".mobile-link").forEach(link => {
+        link.addEventListener("click", () => {
+          mobileMenu.classList.remove("scale-y-100", "opacity-100");
+          mobileMenu.classList.add("scale-y-95", "opacity-0");
+          setTimeout(() => mobileMenu.classList.add("hidden"), 200);
+        });
+      });
+
+      // 3. Hero Text Spill & Word Reveal
+      const heading = document.getElementById("hero-heading");
+      const text = heading.textContent.trim();
+      const words = text.split(/\s+/);
+      heading.innerHTML = "";
+      words.forEach((word, idx) => {
+        const wrap = document.createElement("span");
+        wrap.className = "word-wrap mr-4 md:mr-6";
+        const inner = document.createElement("span");
+        inner.className = "word";
+        inner.textContent = word;
+        inner.style.transitionDelay = `${idx * 0.1}s`;
+        wrap.appendChild(inner);
+        heading.appendChild(wrap);
+      });
+
+      // Trigger hero entrance after loader delay
+      setTimeout(() => {
+        document.getElementById("hero").classList.add("hero-active");
+      }, 2000);
+
+      // 4. Scroll Reveal via Intersection Observer
+      const scrollObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      
+      // Select scroll reveal components
+      document.querySelectorAll(".reveal-on-scroll").forEach(el => scrollObserver.observe(el));
+
+      // Separate observer for Staggered Service Cards
+      const servicesObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const cards = entry.target.querySelectorAll(".reveal-card");
+            cards.forEach(card => card.classList.add("is-visible"));
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      const servicesGrid = document.getElementById("services-grid");
+      if (servicesGrid) {
+        servicesObserver.observe(servicesGrid);
+      }
+
+      // 5. Stat Counter Animation
+      const countToTarget = (el) => {
+        const target = +el.getAttribute("data-target");
+        const hasPlus = el.hasAttribute("data-plus");
+        const hasPercent = el.hasAttribute("data-percentage");
+        const duration = 2000;
+        const start = performance.now();
+
+        const anim = (time) => {
+          const progress = Math.min((time - start) / duration, 1);
+          const ease = progress * (2 - progress); // easeOutQuad
+          const value = Math.floor(ease * target);
+          
+          if (hasPercent) el.textContent = value + "%";
+          else if (hasPlus) el.textContent = value + "+";
+          else el.textContent = value;
+
+          if (progress < 1) requestAnimationFrame(anim);
+          else {
+            if (hasPercent) el.textContent = target + "%";
+            else if (hasPlus) el.textContent = target + "+";
+            else el.textContent = target;
+          }
+        };
+        requestAnimationFrame(anim);
+      };
+
+      const statObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            // Fade in column first
+            entry.target.classList.add("is-visible");
+            const numEl = entry.target.querySelector(".stat-number");
+            if (numEl && !numEl.classList.contains("counted")) {
+              numEl.classList.add("counted");
+              // Start count-up after a slight stagger delay
+              setTimeout(() => {
+                countToTarget(numEl);
+              }, 150);
+            }
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      document.querySelectorAll(".reveal-stat-col").forEach(col => statObserver.observe(col));
+
+      // 6. How It Works - Line Draw and Step bounce once
+      const howItWorksSection = document.getElementById("how-it-works-section");
+      const howItWorksObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            // Draw connecting line
+            const line = document.getElementById("how-it-works-line");
+            if (line) line.classList.add("draw-line");
+
+            // Reveal step cards (using fade up animation)
+            const stepCards = entry.target.querySelectorAll(".reveal-step-card");
+            stepCards.forEach(card => card.classList.add("is-visible"));
+
+            // Bounce each icon once with stagger delay
+            const stepIcons = entry.target.querySelectorAll(".step-icon-wrapper");
+            stepIcons.forEach((wrapper, index) => {
+              setTimeout(() => {
+                wrapper.classList.add("animate-bounce-once");
+              }, 300 + index * 250);
+            });
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      if (howItWorksSection) {
+        howItWorksObserver.observe(howItWorksSection);
+      }
+
+      // 7. Testimonials - Alternate slide-in cards
+      const testimonialCards = document.querySelectorAll(".testimonial-card-left, .testimonial-card-right");
+      const testimonialObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      testimonialCards.forEach(card => testimonialObserver.observe(card));
+
+      // 8. Contact Slide-Left Header
+      const contactLeft = document.querySelector(".contact-slide-left");
+      const contactObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      if (contactLeft) {
+        contactObserver.observe(contactLeft);
+      }
+
+      // 9. Submit Click Ripple Effect
+      const submitBtn = document.querySelector("#booking-form button[type='submit']");
+      if (submitBtn) {
+        submitBtn.classList.add("ripple-btn");
+        submitBtn.addEventListener("click", function(e) {
+          const rect = submitBtn.getBoundingClientRect();
+          const ripple = document.createElement("span");
+          ripple.className = "ripple-span";
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          ripple.style.left = `${x}px`;
+          ripple.style.top = `${y}px`;
+          
+          const size = Math.max(rect.width, rect.height);
+          ripple.style.width = `${size}px`;
+          ripple.style.height = `${size}px`;
+          ripple.style.marginLeft = `-${size/2}px`;
+          ripple.style.marginTop = `-${size/2}px`;
+          
+          submitBtn.appendChild(ripple);
+          setTimeout(() => {
+            ripple.remove();
+          }, 600);
+        });
+      }
+
+      // 10. Footer top line slide on scroll reach
+      const footerElement = document.getElementById("footer");
+      const footerObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const topLine = document.getElementById("footer-top-line");
+            if (topLine) topLine.classList.add("draw-line");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      if (footerElement) {
+        footerObserver.observe(footerElement);
+      }
+
+      // Basic Form Validation
+      const form = document.getElementById("booking-form");
+      const feedback = document.getElementById("form-feedback");
+      
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        let isValid = true;
+        const requirements = ["fullName", "phoneNumber", "serviceType", "preferredDate"];
+        
+        requirements.forEach(id => {
+          const field = document.getElementById(id);
+          const err = document.getElementById(id + "-err");
+          if (!field.value.trim() || (field.tagName === "SELECT" && !field.value)) {
+            err.classList.remove("hidden");
+            field.classList.add("border-red-400");
+            isValid = false;
+          } else {
+            err.classList.add("hidden");
+            field.classList.remove("border-red-400");
+          }
+        });
+
+        if (isValid) {
+          feedback.textContent = "Thank you! Your inquiry has been logged. Our concierge team will reach out shortly.";
+          feedback.className = "p-4 rounded-xl text-sm font-semibold mb-5 bg-green-50 text-green-700 block";
+          form.reset();
+        } else {
+          feedback.textContent = "Please resolve the outstanding validation checks below.";
+          feedback.className = "p-4 rounded-xl text-sm font-semibold mb-5 bg-red-50 text-red-600 block";
+        }
+      });
+
+      // 11. Custom Parallax and Mouse Interactivity on Hero Section
+      const hero = document.getElementById("hero");
+      const watermarkContainer = document.getElementById("hero-watermark-container");
+      const floatingBadge = document.querySelector("#hero .absolute.bottom-8");
+      const heroGroup = document.querySelector("#hero .max-w-4xl");
+
+      let lastMouseX = 0;
+      let lastMouseY = 0;
+
+      // Enable custom smooth transition by default
+      if (watermarkContainer) watermarkContainer.style.transition = "transform 0.85s cubic-bezier(0.16, 1, 0.3, 1)";
+      if (floatingBadge) floatingBadge.style.transition = "transform 1s cubic-bezier(0.16, 1, 0.3, 1)";
+      if (heroGroup) heroGroup.style.transition = "transform 0.8s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.8s ease";
+
+      const updateHeroPositions = (mouseX, mouseY) => {
+        const scrolled = window.pageYOffset;
+        if (scrolled < window.innerHeight) {
+          const shiftWatermarkX = mouseX * 0.04;
+          const shiftWatermarkY = (scrolled * 0.35) + (mouseY * 0.04);
+          
+          if (watermarkContainer) {
+            watermarkContainer.style.transform = `translate3d(${shiftWatermarkX}px, ${shiftWatermarkY}px, 0)`;
+          }
+          if (heroGroup) {
+            const shiftHeroGroupY = (scrolled * 0.12) + (mouseY * 0.015);
+            const shiftHeroGroupX = mouseX * 0.015;
+            heroGroup.style.transform = `translate3d(${shiftHeroGroupX}px, ${shiftHeroGroupY}px, 0)`;
+            heroGroup.style.opacity = `${1 - scrolled / (window.innerHeight * 0.95)}`;
+          }
+          if (floatingBadge) {
+            const shiftBadgeX = mouseX * -0.06;
+            const shiftBadgeY = mouseY * -0.06;
+            floatingBadge.style.transform = `translate3d(${shiftBadgeX}px, ${shiftBadgeY}px, 0) scale(1.02)`;
+          }
+        }
+      };
+
+      if (hero) {
+        hero.addEventListener("mousemove", (e) => {
+          const { width, height, left, top } = hero.getBoundingClientRect();
+          lastMouseX = e.clientX - left - width / 2;
+          lastMouseY = e.clientY - top - height / 2;
+          updateHeroPositions(lastMouseX, lastMouseY);
+        }, { passive: true });
+
+        hero.addEventListener("mouseleave", () => {
+          lastMouseX = 0;
+          lastMouseY = 0;
+          const scrolled = window.pageYOffset;
+          // Return cleanly to defaults
+          if (watermarkContainer) {
+            watermarkContainer.style.transform = `translate3d(0px, ${scrolled * 0.35}px, 0)`;
+          }
+          if (heroGroup) {
+            heroGroup.style.transform = `translate3d(0px, ${scrolled * 0.12}px, 0)`;
+          }
+          if (floatingBadge) {
+            floatingBadge.style.transform = `translate3d(0px, 0px, 0) scale(1)`;
+          }
+        });
+      }
+
+      window.addEventListener("scroll", () => {
+        updateHeroPositions(lastMouseX, lastMouseY);
+      }, { passive: true });
+
+      // 12. Staggered reveal animation on portfolio section
+      const portfolioSection = document.getElementById("portfolio-section");
+      const portfolioRevealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const items = entry.target.querySelectorAll(".portfolio-item");
+            items.forEach((item, index) => {
+              if (index === 0) {
+                item.classList.add("is-visible");
+              } else {
+                setTimeout(() => {
+                  item.classList.add("is-visible");
+                }, index * 120);
+              }
+            });
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      if (portfolioSection) {
+        portfolioRevealObserver.observe(portfolioSection);
+      }
+    });
+  </script>
+</body>
+</html>
